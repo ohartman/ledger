@@ -1,0 +1,8 @@
+Ledger uses tracker classification data derived from
+DuckDuckGo Tracker Radar (https://github.com/duckduckgo/tracker-radar),
+licensed under CC BY-NC-SA 4.0
+(https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Source commit: a7782562af73290d0a150418ed24cded19b78dc5
+Built at: 2026-05-01T09:07:08.681Z
+Domains: 4007, Entities: 19153

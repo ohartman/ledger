@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Ledger</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Ledger</div>
+    <nav>
+      <a href="#overview" class="active">Overview</a>
+      <a href="#profile">Your inferred profile</a>
+      <a href="#trackers">Trackers</a>
+      <a href="#defenses">Defenses</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview" class="hero">
+      <div class="hero-stat">
+        <div class="hero-value" id="total-value">—</div>
+        <div class="hero-label">extracted from you, all time</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-value" id="total-events">—</div>
+        <div class="hero-label">extraction events recorded</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-value" id="unique-trackers">—</div>
+        <div class="hero-label">distinct companies tracking you</div>
+      </div>
+    </section>
+
+    <!-- Time series chart -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Extraction over time</h2>
+        <div class="time-range" id="time-range">
+          <button data-range="24h" class="active">24h</button>
+          <button data-range="7d">7d</button>
+          <button data-range="30d">30d</button>
+          <button data-range="all">All</button>
+        </div>
+      </div>
+      <p class="hint">Cents of estimated value extracted, bucketed over time. Hover for details.</p>
+      <div class="chart-wrap">
+        <svg id="value-chart" viewBox="0 0 800 220" preserveAspectRatio="none"></svg>
+      </div>
+    </section>
+
+    <!-- Inferred profile — the spicy section -->
+    <section id="profile" class="panel profile-panel">
+      <h2>Your inferred profile</h2>
+      <p class="hint">
+        These are the buckets a competent ad broker could plausibly sort you into based on the
+        sites Ledger has observed you on. <strong>This is heuristic.</strong> We don't know what brokers
+        actually have on you — but we know what they could infer from the same signals.
+      </p>
+      <div id="profile-content"></div>
+    </section>
+
+    <!-- Top extractors table -->
+    <section id="trackers" class="panel">
+      <h2>Top extractors</h2>
+      <p class="hint">Companies with the most events recorded against them. Sorted by event count. <strong>Click a row</strong> to see individual events and how each estimate was derived.</p>
+      <table class="data-table" id="owner-table">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th class="num">Events</th>
+            <th class="num">Sites</th>
+            <th>Categories</th>
+            <th class="num">Est. value</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Defenses -->
+    <section id="defenses" class="panel defenses-panel">
+      <h2>Defenses</h2>
+      <p class="hint">
+        Active counter-measures. Disabled by default. Every action is logged below so
+        you can see exactly what Ledger did on your behalf.
+      </p>
+
+      <div class="defense">
+        <div class="defense-head">
+          <div class="defense-text">
+            <div class="defense-title">Tracker cookie rotation</div>
+            <div class="defense-blurb">
+              Periodically clears cookies set by known advertising, analytics, and social-network
+              trackers, resetting the persistent ID brokers attach to you. Login providers, single
+              sign-on, and payment processors are explicitly excluded — your sessions stay intact.
+            </div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="rotation-enabled">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="defense-controls">
+          <label class="defense-field">
+            <span>Interval</span>
+            <select id="rotation-interval">
+              <option value="6">Every 6 hours</option>
+              <option value="24">Daily</option>
+              <option value="168">Weekly</option>
+            </select>
+          </label>
+          <button id="rotation-run-now" class="btn-secondary">Rotate now</button>
+        </div>
+
+        <div class="defense-status" id="rotation-status">Loading…</div>
+
+        <div class="defense-history" id="rotation-history"></div>
+      </div>
+
+      <div class="defense">
+        <div class="defense-head">
+          <div class="defense-text">
+            <div class="defense-title">Decoy browsing</div>
+            <div class="defense-blurb">
+              Periodically loads random pages from diverse content categories in background tabs
+              to dilute the profile ad networks build on you. Each visit briefly opens a tab,
+              waits for the page's tracker scripts to fire, then closes it.
+            </div>
+            <div class="defense-caveat">
+              <strong>Effectiveness caveat.</strong> Sophisticated ad-tech filters bot-like
+              patterns, and the more decoys you send the more detectable they become. Treat this
+              as defense-in-depth, not a magic bullet — and expect a small bandwidth cost.
+            </div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="decoy-enabled">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="defense-controls">
+          <label class="defense-field">
+            <span>Intensity</span>
+            <select id="decoy-interval">
+              <option value="240">Low — about 6/day</option>
+              <option value="60">Medium — about 24/day</option>
+              <option value="30">High — about 48/day</option>
+            </select>
+          </label>
+          <button id="decoy-run-now" class="btn-secondary">Send a decoy now</button>
+        </div>
+
+        <div class="defense-status" id="decoy-status">Loading…</div>
+
+        <div class="defense-history" id="decoy-history"></div>
+      </div>
+    </section>
+
+    <section id="about" class="panel">
+      <h2>About the numbers</h2>
+      <p>
+        Value estimates are based on public ad-market data and academic research on data broker
+        pricing. They are <em>estimates</em>, not measurements — see <code>valuation.js</code> for
+        the model and sources.
+      </p>
+      <p>
+        Tracker classification uses a snapshot of <a href="https://github.com/duckduckgo/tracker-radar" target="_blank">DuckDuckGo Tracker Radar</a>,
+        licensed under CC BY-NC-SA 4.0.
+      </p>
+    </section>
+
+    <section class="panel danger-zone">
+      <h2>Your data</h2>
+      <p class="hint">All Ledger data is stored locally in your browser. Nothing is ever sent to a server.</p>
+      <div class="data-actions">
+        <button id="export-csv" class="btn-secondary">Export all events as CSV</button>
+        <button id="clear-data" class="btn-danger">Clear all recorded data</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tooltip target for chart -->
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script src="dashboard.js" type="module"></script>
+</body>
+</html>

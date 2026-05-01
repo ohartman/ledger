@@ -1,0 +1,13 @@
+{
+  "name": "ledger",
+  "version": "0.1.0",
+  "private": true,
+  "description": "See what every site extracts from you, and what it's worth.",
+  "scripts": {
+    "build:trackers": "node scripts/build-tracker-db.js",
+    "build": "npm run build:trackers"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

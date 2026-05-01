@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="brand">Ledger</div>
+    <div class="origin" id="origin">—</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-value" id="value">—</div>
+    <div class="hero-label">extracted on this page</div>
+  </div>
+
+  <div class="metric-row">
+    <div class="metric">
+      <div class="metric-value" id="event-count">0</div>
+      <div class="metric-label">events</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value" id="tracker-count">0</div>
+      <div class="metric-label">trackers</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button id="open-dashboard">Open dashboard</button>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
